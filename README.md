@@ -1,56 +1,10 @@
-# Two Wireless Towers — Research (Developed)
+# C-UAS Laser Engagement System - Practical $50k Design
 
-منظومة كشف وتتبع درون داخلي: **رادار (ToF VL53L1X) + ليزر توجيه (520nm 10mW Class 3B) + وحدة تحكم لابتوب عالية الأداء**.
+System for drone detection, tracking, and laser engagement.
+Budget: $50k
+Detection: 5km (Radar + RF + ADS-B)
+Tracking: 3km (Optical)
+Engagement: 1.5km (200W Fiber Laser)
+Human-in-the-Loop decision.
 
----
-
-## 🏗 المعمارية المحدثة
-
-| العقدة | العتاد | الدور |
-|--------|--------|-------|
-| **برج الرادار** | ESP32-S3 DevKitC-1 + VL53L1X + MG996R | مسح 360°، كشف أهداف 2–3 م |
-| **برج الليزر** | ESP32-S3-CAM + ليزر 520nm 10mW + 2×MG996R | توجيه/تتبع الهدف |
-| **وحدة التحكم** | **لابتوب عالي المواصفات (x86_64, Ubuntu/WSL2)** | تنسيق، خوارزميات تتبع، تسجيل، واجهة مستخدم |
-
-**الاتصال:** Wi-Fi (UDP/ESP-NOW) بين اللابتوب والبرجين. لا Raspberry Pi.
-
----
-
-## 📁 هيكل المستودع (main)
-
-```
-main/
-├── docs/              # مواصفات نظرية ومعمارية محدثة
-├── laptop/            # كود وحدة التحكم (Python/ROS2)
-├── radar-tower/       # فيرموير ESP32-S3 للرادار
-├── laser-tower/       # فيرموير ESP32-S3-CAM لليزر
-├── simulation/        # محاكاة (Gazebo/URDF) — اختياري
-└── archive/           # مراجع ومحادثات قديمة
-```
-
----
-
-## ⚡ متطلبات اللابتوب المقترحة
-
-- **CPU:** Intel Core i7/i9 (12th/13th/14th gen) أو AMD Ryzen 7/9 (7000/8000 series)
-- **RAM:** 32 GB+ (64 GB مفضل للـ ROS2 + Simulation)
-- **GPU:** NVIDIA RTX 4060/4070/4080/4090 Laptop GPU (CUDA لـ ML/Vision)
-- **Storage:** 1 TB+ NVMe SSD
-- **Wi-Fi:** Wi-Fi 6E / Wi-Fi 7 (أقل زمن وصول)
-- **Ports:** USB 3.2/4، Thunderbolt 4، Ethernet
-- **OS:** Ubuntu 22.04/24.04 LTS أو Windows 11 + WSL2
-
----
-
-## 🛡 السلامة (محدثة)
-
-- **ليزر Class 3B** — نظارات OD4 إلزامية لكل من في القاعة
-- قاعة مغلقة، لا توجيه نحو أشخاص/طائرات/مركبات
-- **ARM عتادي** على برج الليزر + مقاومة سحب
-- **شروط برمجية:** مهلة اتصال 500 ms → قطع الليزر تلقائياً
-- **IFF (صديق/عدو):** الوكيل يصنف، المشغل يثبت "عدو" — أي دليل صديق يمنع الليزر
-
----
-
-> 📦 **الأرشيف الكامل للمشروع السابق (مع Raspberry Pi) محفوظ في فرع `mini-project`.**
-> التطوير الجديد يبدأ من نسخة نظيفة على `main`.
+See docs/ for detailed specifications.
